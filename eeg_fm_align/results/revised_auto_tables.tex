@@ -1,0 +1,134 @@
+% AUTO-GENERATED LATEX TABLES FROM RAW CSVs — DO NOT EDIT NUMBERS BY HAND
+
+% === TABLE MAIN BENCHMARK ===
+\begin{tabular}{llcccccc}
+\toprule
+Model & Condition / Regime & 2a (2-cl, $n{=}9$) & 2a (4-cl, $n{=}9$) & 2b ($n{=}9$) & Weibo ($n{=}10$) & Cho ($n{=}47$) & Stroke ($n{=}47$) \\
+\midrule
+\multicolumn{8}{l}{\textit{Classical \& End-to-End Deep Baselines (8--30\,Hz, EA + Target-Pool AdaBN)}} \\
+TS-EA & Broadband (0.5--45\,Hz) & 61.42 $\pm$ 12.3 & 43.29 $\pm$ 13.2 & 61.30 $\pm$ 13.5 & 61.14 $\pm$ 10.2 & 62.57 $\pm$ 13.9 & 51.60 $\pm$ 9.8 \\
+TS-EA & MI-band (8--30\,Hz) & 71.22 $\pm$ 9.7 & 43.06 $\pm$ 13.1 & 71.28 $\pm$ 13.3 & 64.93 $\pm$ 13.4 & 64.34 $\pm$ 12.2 & 53.83 $\pm$ 9.3 \\
+EEGNet & End-to-end EA+AdaBN & 75.46 $\pm$ 11.0 & 48.88 $\pm$ 15.0 & 76.02 $\pm$ 15.8 & 64.34 $\pm$ 11.3 & 71.81 $\pm$ 14.4 & 50.74 $\pm$ 9.9 \\
+ShallowConvNet & End-to-end EA+AdaBN & 73.69 $\pm$ 10.2 & 48.42 $\pm$ 16.1 & 75.36 $\pm$ 15.2 & 69.14 $\pm$ 12.2 & 68.75 $\pm$ 13.0 & 49.26 $\pm$ 10.3 \\
+EA-CNN & End-to-end EA+AdaBN & 70.45 $\pm$ 11.0 & 46.60 $\pm$ 14.2 & 74.52 $\pm$ 15.2 & 71.30 $\pm$ 16.5 & 71.39 $\pm$ 14.1 & 52.02 $\pm$ 12.5 \\
+\midrule
+\multicolumn{8}{l}{\textit{Frozen Pretrained EEG Foundation Models (0.5--45\,Hz, Closed-Form Ridge Probe)}} \\
+\multirow{4}{*}{CBraMod (pre-proj)}
+ & Uniform $\mu$V/100 (official) & 64.12 $\pm$ 7.6 & 39.12 $\pm$ 7.8 & 69.52 $\pm$ 11.2 & 62.79 $\pm$ 8.5 & 61.97 $\pm$ 13.9 & 51.06 $\pm$ 10.8 \\
+ & Standard EA ($\sigma{=}1,\alpha{=}1$) & 66.82 $\pm$ 7.4 & 46.53 $\pm$ 13.3 & 71.81 $\pm$ 13.3 & 65.77 $\pm$ 12.3 & 63.93 $\pm$ 11.2 & \textbf{54.15 $\pm$ 11.0} \\
+ & Scale-Full-EA + LSS ($\alpha{=}1$) & 67.52 $\pm$ 8.4 & 46.60 $\pm$ 12.7 & \textbf{71.85 $\pm$ 13.0} & \textbf{66.14 $\pm$ 13.7} & 64.89 $\pm$ 10.9 & 52.77 $\pm$ 12.1 \\
+ & CP-DSA ($\alpha{=}0.8$ + LSS) & \textbf{68.36 $\pm$ 8.2} & \textbf{47.88 $\pm$ 15.1} & 71.26 $\pm$ 13.3 & 64.96 $\pm$ 11.6 & \textbf{64.97 $\pm$ 13.4} & 52.98 $\pm$ 11.8 \\
+\midrule
+\multirow{4}{*}{LaBraM}
+ & Uniform $\mu$V/100 (official) & 61.88 $\pm$ 5.2 & 36.30 $\pm$ 7.4 & 69.95 $\pm$ 9.3 & 55.04 $\pm$ 6.1 & 62.24 $\pm$ 12.8 & 50.64 $\pm$ 10.9 \\
+ & Standard EA ($\sigma{=}1,\alpha{=}1$) & 68.21 $\pm$ 11.5 & 41.82 $\pm$ 12.3 & \textbf{73.16 $\pm$ 12.3} & 67.25 $\pm$ 11.1 & 62.80 $\pm$ 9.1 & 51.28 $\pm$ 9.6 \\
+ & Scale-Full-EA + LSS ($\alpha{=}1$) & 66.13 $\pm$ 8.7 & 41.55 $\pm$ 12.5 & 72.43 $\pm$ 13.0 & 67.14 $\pm$ 13.6 & 63.96 $\pm$ 9.9 & 49.68 $\pm$ 9.3 \\
+ & CP-DSA ($\alpha{=}0.8$ + LSS) & \textbf{72.38 $\pm$ 7.4} & \textbf{48.11 $\pm$ 14.0} & 72.53 $\pm$ 13.8 & \textbf{68.02 $\pm$ 8.6} & \textbf{65.34 $\pm$ 11.9} & \textbf{53.62 $\pm$ 10.7} \\
+\midrule
+\multirow{5}{*}{EEGPT}
+ & Uniform $\mu$V/100 (no LSS) & 55.79 $\pm$ 7.7 & 32.18 $\pm$ 6.2 & 73.18 $\pm$ 10.3 & 57.09 $\pm$ 7.5 & 52.90 $\pm$ 5.7 & 50.53 $\pm$ 10.1 \\
+ & Official CAR+mV (no LSS) & 67.28 $\pm$ 11.2 & 45.18 $\pm$ 15.9 & 67.86 $\pm$ 11.8 & 60.89 $\pm$ 12.1 & 64.47 $\pm$ 12.4 & 52.34 $\pm$ 10.7 \\
+ & Standard EA ($\sigma{=}1,\alpha{=}1$) & 52.62 $\pm$ 2.5 & 34.80 $\pm$ 8.2 & 56.60 $\pm$ 3.3 & 51.00 $\pm$ 5.2 & 55.48 $\pm$ 5.8 & \textbf{53.62 $\pm$ 11.7} \\
+ & Scale-Full-EA + LSS ($\alpha{=}1$) & 68.75 $\pm$ 10.4 & 49.27 $\pm$ 14.5 & 74.98 $\pm$ 13.3 & 67.57 $\pm$ 11.9 & 67.26 $\pm$ 11.4 & 51.70 $\pm$ 10.6 \\
+ & CP-DSA ($\alpha{=}0.8$ + LSS) & \textbf{71.84 $\pm$ 11.9} & \textbf{51.89 $\pm$ 15.6} & \textbf{75.31 $\pm$ 13.5} & \textbf{70.32 $\pm$ 13.0} & \textbf{69.50 $\pm$ 12.5} & 52.13 $\pm$ 10.9 \\
+\midrule
+\multirow{5}{*}{REVE-base}
+ & Uniform $\mu$V/100 (no LSS) & 68.13 $\pm$ 10.7 & 47.61 $\pm$ 14.9 & 73.55 $\pm$ 11.1 & 65.16 $\pm$ 12.1 & 66.78 $\pm$ 12.4 & 53.83 $\pm$ 9.5 \\
+ & Official z-score+clip (no LSS) & 69.37 $\pm$ 9.9 & 47.03 $\pm$ 13.2 & \textbf{76.42 $\pm$ 12.6} & 66.20 $\pm$ 10.1 & 67.37 $\pm$ 13.1 & \textbf{\underline{56.38 $\pm$ 11.9}} \\
+ & Standard EA ($\sigma{=}1,\alpha{=}1$) & 72.69 $\pm$ 11.7 & 52.74 $\pm$ 13.6 & 76.04 $\pm$ 12.3 & 68.86 $\pm$ 11.5 & 67.92 $\pm$ 12.8 & 52.34 $\pm$ 11.9 \\
+ & Scale-Full-EA + LSS ($\alpha{=}1$) & 74.46 $\pm$ 11.2 & 52.93 $\pm$ 13.9 & 75.72 $\pm$ 12.4 & 69.84 $\pm$ 10.9 & 69.21 $\pm$ 12.8 & 54.15 $\pm$ 12.8 \\
+ & CP-DSA ($\alpha{=}0.8$ + LSS) & \textbf{75.15 $\pm$ 9.2} & \textbf{55.71 $\pm$ 13.2} & 75.58 $\pm$ 12.5 & \textbf{73.64 $\pm$ 11.0} & \textbf{70.52 $\pm$ 11.8} & 52.98 $\pm$ 11.9 \\
+\midrule
+\multicolumn{8}{l}{\textit{Parameter-Efficient Top-6 LoRA Adaptation on REVE-base ($r=8$, $<0.30\%$ Trainable Params)$^{\dagger}$}} \\
+\multirow{2}{*}{REVE-LoRA}
+ & CP-DSA + LoRA (head) & 79.32 $\pm$ 10.5 & 59.65 $\pm$ 15.9 & \textbf{\underline{79.19 $\pm$ 12.4}} & 70.71 $\pm$ 9.7 & 73.07 $\pm$ 12.3 & \textbf{53.72 $\pm$ 10.6} \\
+ & CP-DSA + LoRA + LSS & \textbf{\underline{80.71 $\pm$ 8.2}} & \textbf{\underline{63.70 $\pm$ 12.4}} & 78.37 $\pm$ 13.0 & \textbf{\underline{76.12 $\pm$ 13.2}} & \textbf{\underline{74.81 $\pm$ 10.9}} & 52.55 $\pm$ 11.6 \\
+\bottomrule
+\end{tabular}
+
+% === TABLE POOLED STATS (N=122) ===
+\begin{tabular}{llccccc}
+\toprule
+Contrast (Fixed CP-DSA vs.) & Model & Mean A vs.\ B (\%) & $\Delta$ (95\% CI, pp) & W / L & $p_{\mathrm{raw}}$ & $p_{\mathrm{Holm}}$ \\
+\midrule
+\multirow{4}{*}{Uniform $\mu$V/100 (no LSS)}
+ & CBraMod (pre-proj) & 61.22 vs.\ 58.68 & $+2.53$ $[+0.69, +4.51]$ & 68 / 49 & $0.013$ & \textbf{$0.013$} \\
+ & LaBraM & 62.22 vs.\ 57.90 & $+4.32$ $[+2.48, +6.10]$ & 79 / 31 & $1.15\times 10^{-5}$ & \textbf{$3.46\times 10^{-5}$} \\
+ & EEGPT & 63.71 vs.\ 53.99 & $+9.72$ $[+7.34, +11.99]$ & 93 / 29 & $1.19\times 10^{-11}$ & \textbf{$4.76\times 10^{-11}$} \\
+ & REVE-base & 64.96 vs.\ 62.43 & $+2.53$ $[+0.92, +4.13]$ & 68 / 39 & $8.56\times 10^{-4}$ & \textbf{$0.002$} \\
+\midrule
+\multirow{4}{*}{Official Preproc (no LSS)}
+ & CBraMod (pre-proj) & 61.22 vs.\ 58.68 & $+2.53$ $[+0.69, +4.51]$ & 68 / 49 & $0.013$ & \textbf{$0.027$} \\
+ & LaBraM & 62.22 vs.\ 57.90 & $+4.32$ $[+2.48, +6.10]$ & 79 / 31 & $1.15\times 10^{-5}$ & \textbf{$4.61\times 10^{-5}$} \\
+ & EEGPT & 63.71 vs.\ 60.14 & $+3.57$ $[+1.89, +5.24]$ & 83 / 32 & $1.53\times 10^{-5}$ & \textbf{$4.61\times 10^{-5}$} \\
+ & REVE-base & 64.96 vs.\ 63.99 & $+0.97$ $[-0.85, +2.76]$ & 64 / 49 & $0.097$ & $0.097$ \\
+\midrule
+\multirow{4}{*}{Standard EA ($\sigma{=}1, \alpha{=}1$)}
+ & CBraMod (pre-proj) & 61.22 vs.\ 61.22 & $+0.00$ $[-1.41, +1.40]$ & 60 / 52 & $0.744$ & $0.744$ \\
+ & LaBraM & 62.22 vs.\ 60.00 & $+2.22$ $[+0.91, +3.53]$ & 70 / 46 & $0.002$ & \textbf{$0.004$} \\
+ & EEGPT & 63.71 vs.\ 54.32 & $+9.40$ $[+6.61, +12.17]$ & 87 / 32 & $1.07\times 10^{-8}$ & \textbf{$4.26\times 10^{-8}$} \\
+ & REVE-base & 64.96 vs.\ 63.14 & $+1.82$ $[+0.05, +3.51]$ & 74 / 43 & $9.37\times 10^{-4}$ & \textbf{$0.003$} \\
+\midrule
+\multirow{4}{*}{Scale-Full-EA + LSS ($\alpha{=}1$)}
+ & CBraMod (pre-proj) & 61.22 vs.\ 61.18 & $+0.04$ $[-1.25, +1.39]$ & 58 / 56 & $0.955$ & $0.955$ \\
+ & LaBraM & 62.22 vs.\ 59.68 & $+2.54$ $[+1.20, +3.90]$ & 74 / 41 & $4.00\times 10^{-4}$ & \textbf{$0.002$} \\
+ & EEGPT & 63.71 vs.\ 62.18 & $+1.53$ $[+0.34, +2.68]$ & 69 / 40 & $0.005$ & \textbf{$0.015$} \\
+ & REVE-base & 64.96 vs.\ 64.52 & $+0.44$ $[-1.35, +2.09]$ & 66 / 46 & $0.075$ & $0.151$ \\
+\bottomrule
+\end{tabular}
+
+% === TABLE SPECTRAL CONTRACT (N=122) ===
+\begin{tabular}{lccccccc}
+\toprule
+Model & Band & 2a ($n{=}9$) & 2b ($n{=}9$) & Weibo 60ch ($n{=}10$) & Cho ($n{=}47$) & Stroke ($n{=}47$) & Pooled $N{=}122$ \\
+\midrule
+\multirow{2}{*}{TS-EA}
+ & 8--30\,Hz & \textbf{71.22} & \textbf{71.28} & \textbf{64.93} & \textbf{64.34} & \textbf{53.83} & \textbf{61.47} \\
+ & 0.5--45\,Hz & 61.42 & 61.30 & 61.14 & 62.57 & 51.60 & 58.22 \\
+\midrule
+\multirow{2}{*}{LaBraM}
+ & 8--30\,Hz & 67.05 & 71.61 & \textbf{70.79} & 61.19 & 51.91 & 59.67 \\
+ & 0.5--45\,Hz & \textbf{72.38} & \textbf{72.53} & 68.02 & \textbf{65.34} & \textbf{53.62} & \textbf{62.22} ($0.022$) \\
+\midrule
+\multirow{2}{*}{REVE-base}
+ & 8--30\,Hz & 69.44 & 71.63 & 70.95 & 65.31 & \textbf{53.09} & 61.97 \\
+ & 0.5--45\,Hz & \textbf{75.15} & \textbf{75.58} & \textbf{73.64} & \textbf{70.52} & 52.98 & \textbf{64.96} ($0.007$) \\
+\bottomrule
+\end{tabular}
+
+% === TABLE SOTA STATS (N=122 & N=75) ===
+\begin{tabular}{llccccc}
+\toprule
+Target Model & Baseline & Mean A vs.\ B (\%) & $\Delta$ (95\% CI, pp) & W / L & $p_{\mathrm{raw}}$ & $p_{\mathrm{Holm}}$ \\
+\midrule
+\multicolumn{7}{l}{\textit{All 5 Binary Cohorts (N=122)}} \\
+\multirow{4}{*}{Frozen REVE + CP-DSA}
+ & TS-EA (8--30\,Hz) & 64.96 vs.\ 61.47 & $+3.49$ $[+1.13, +5.80]$ & 76 / 41 & $9.45\times 10^{-4}$ & \textbf{$0.004$} \\
+ & EEGNet (EA+AdaBN) & 64.96 vs.\ 63.98 & $+0.98$ $[-1.41, +3.39]$ & 64 / 57 & $0.599$ & $1.000$ \\
+ & ShallowConvNet & 64.96 vs.\ 62.38 & $+2.58$ $[+0.48, +4.73]$ & 63 / 49 & $0.039$ & $0.116$ \\
+ & EA-CNN & 64.96 vs.\ 64.37 & $+0.59$ $[-1.61, +2.89]$ & 56 / 60 & $0.951$ & $1.000$ \\
+\midrule
+\multirow{5}{*}{REVE + CP-DSA + LoRA (head)}
+ & TS-EA (8--30\,Hz) & 66.60 vs.\ 61.47 & $+5.13$ $[+2.71, +7.51]$ & 75 / 41 & $1.39\times 10^{-5}$ & \textbf{$6.94\times 10^{-5}$} \\
+ & EEGNet (EA+AdaBN) & 66.60 vs.\ 63.98 & $+2.62$ $[+0.26, +5.04]$ & 59 / 57 & $0.124$ & $0.248$ \\
+ & ShallowConvNet & 66.60 vs.\ 62.38 & $+4.22$ $[+1.96, +6.43]$ & 69 / 54 & $0.002$ & \textbf{$0.008$} \\
+ & EA-CNN & 66.60 vs.\ 64.37 & $+2.23$ $[-0.11, +4.63]$ & 57 / 61 & $0.255$ & $0.255$ \\
+ & Frozen REVE (CP-DSA) & 66.60 vs.\ 64.96 & $+1.64$ $[+0.15, +3.09]$ & 67 / 43 & $0.017$ & $0.050$ \\
+\midrule
+\multirow{5}{*}{\textbf{REVE + CP-DSA + LoRA + LSS}}
+ & TS-EA (8--30\,Hz) & 67.35 vs.\ 61.47 & $+5.87$ $[+3.49, +8.31]$ & 90 / 31 & $2.39\times 10^{-6}$ & \textbf{$1.19\times 10^{-5}$} \\
+ & EEGNet (EA+AdaBN) & 67.35 vs.\ 63.98 & $+3.36$ $[+0.99, +5.82]$ & 64 / 55 & $0.026$ & $0.052$ \\
+ & ShallowConvNet & 67.35 vs.\ 62.38 & $+4.96$ $[+2.94, +6.99]$ & 79 / 37 & $3.60\times 10^{-6}$ & \textbf{$1.44\times 10^{-5}$} \\
+ & EA-CNN & 67.35 vs.\ 64.37 & $+2.98$ $[+0.71, +5.36]$ & 65 / 53 & $0.038$ & $0.052$ \\
+ & Frozen REVE (CP-DSA) & 67.35 vs.\ 64.96 & $+2.39$ $[+1.05, +3.72]$ & 82 / 30 & $2.11\times 10^{-5}$ & \textbf{$6.34\times 10^{-5}$} \\
+\midrule
+\multicolumn{7}{l}{\textit{Healthy 4 Binary Cohorts (N=75)}} \\
+\midrule
+\multirow{5}{*}{\textbf{REVE + CP-DSA + LoRA + LSS}}
+ & TS-EA (8--30\,Hz) & 76.04 vs.\ 65.97 & $+10.07$ $[+7.75, +12.70]$ & 68 / 10 & $3.65\times 10^{-11}$ & \textbf{$1.83\times 10^{-10}$} \\
+ & EEGNet (EA+AdaBN) & 76.04 vs.\ 71.76 & $+4.28$ $[+1.52, +7.27]$ & 42 / 36 & $0.028$ & \textbf{$0.028$} \\
+ & ShallowConvNet & 76.04 vs.\ 70.10 & $+5.94$ $[+3.50, +8.54]$ & 53 / 26 & $5.46\times 10^{-5}$ & \textbf{$1.64\times 10^{-4}$} \\
+ & EA-CNN & 76.04 vs.\ 71.63 & $+4.41$ $[+1.75, +7.23]$ & 46 / 33 & $0.010$ & \textbf{$0.020$} \\
+ & Frozen REVE (CP-DSA) & 76.04 vs.\ 72.00 & $+4.04$ $[+3.06, +5.01]$ & 64 / 12 & $5.00\times 10^{-10}$ & \textbf{$2.00\times 10^{-9}$} \\
+\bottomrule
+\end{tabular}
